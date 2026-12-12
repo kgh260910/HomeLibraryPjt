@@ -8,12 +8,20 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/admin/member")
 public class AdminMemberController {
 	
+	final private String CLASS_NAME = "[AdminMemberController] ";
+	
+	final private AdminMemberService adminMemberService;
+	
+	public AdminMemberController(AdminMemberService adminMemberService) {
+		this.adminMemberService = adminMemberService;
+	}
+	
 	/*
 	 * 회원가입 양식
 	 */
 	@GetMapping("/createAccountForm")
 	public String createAccountForm() {
-		System.out.println("[AdminMemberController] createAccountForm()");
+		System.out.println(CLASS_NAME.concat("createAccountForm()"));
 		
 		String nextPage = "admin/member/create_account_form";
 		
