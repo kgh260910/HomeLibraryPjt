@@ -2,6 +2,7 @@ package com.home.library.admin.member;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
@@ -24,6 +25,18 @@ public class AdminMemberController {
 		System.out.println(CLASS_NAME.concat("createAccountForm()"));
 		
 		String nextPage = "admin/member/create_account_form";
+		
+		return nextPage;
+	}
+	
+	/*
+	 * 회원가입 확인
+	 */
+	@PostMapping("/createAccountConfirm")
+	public String createAccountConfirm(AdminMemberDto adminMemberDto) {
+		System.out.println(CLASS_NAME.concat("createAccountConfirm()"));
+		
+		String nextPage = "admin/member/create_account_ok";
 		
 		return nextPage;
 	}
