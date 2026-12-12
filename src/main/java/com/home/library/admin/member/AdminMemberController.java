@@ -1,16 +1,19 @@
 package com.home.library.admin.member;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
+@RequestMapping("/admin/member")
 public class AdminMemberController {
 	
 	/*
 	 * 회원가입 양식
 	 */
-	@RequestMapping("/admin/member/createAccountForm")
+	@GetMapping("/createAccountForm")
 	public String createAccountForm() {
+		System.out.println("[AdminMemberController] createAccountForm()");
 		
 		String nextPage = "admin/member/create_account_form";
 		
