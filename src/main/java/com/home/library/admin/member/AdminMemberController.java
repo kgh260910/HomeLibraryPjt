@@ -1,13 +1,14 @@
 package com.home.library.admin.member;
 
+import java.util.List;
+
 import javax.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-
-import com.mysql.cj.Session;
 
 @Controller
 @RequestMapping("/admin/member")
@@ -78,5 +79,37 @@ public class AdminMemberController {
 		}
 		
 		return nextPage;
+	}
+	
+	/*
+	 * 로그아웃
+	 */
+	@GetMapping("/logoutConfirm")
+	public String logoutConfirm(HttpSession session) {
+		System.out.println(CLASS_NAME.concat("logoutConfirm()"));
+		
+		// 리다이렉트
+		String nextPage = "redirect:/admin";
+		
+		session.invalidate();
+	
+		return nextPage;
+	}
+	
+	/*
+	 * 관리자 목록
+	 */
+	@GetMapping("/listupAdmin")
+	public String listupAdmin(Model model) {
+		System.out.println(CLASS_NAME.concat("listupAdmin()"));
+	
+		String nextPage = "/admin/member/listup_admins";
+		
+		List<AdminMemberDto> adminMemberDtos = adminMemberService.listupAdmin();
+		
+		model.addAttribute("adminMemberDtos", adminMemberDtos);
+		
+		return nextPage;
+		
 	}
 }

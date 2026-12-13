@@ -15,7 +15,10 @@
 			<ul>
 				<li><a href="<c:url value='/admin/member/logoutConfirm'/>">로그아웃</a></li>
 				<li><a href="#none">계정수정</a></li>
-				<li><a href="#none">관리자목록</a></li>
+				
+				<c:if test="${signInedAdminMemberID eq 'super admin'}">
+					<li><a href="<c:url value='/admin/member/listupAdmin'/>">관리자목록</a></li>
+				</c:if>
 				<li><a href="#none">대출도서</a></li>
 				<li><a href="#none">전체도서</a></li>
 				<li><a href="#none">희망도서(입고처리)</a></li>

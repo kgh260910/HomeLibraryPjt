@@ -1,5 +1,7 @@
 package com.home.library.admin.member;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -77,6 +79,14 @@ public class AdminMemberService {
 		
 			
 		
+	}
+
+	public List<AdminMemberDto> listupAdmin() {
+		System.out.println(CLASS_NAME.concat("listupAdmin()"));
+	
+		List<AdminMemberDto> adminMemberDtos = adminMemberDao.selectAdmins();
+		
+		return adminMemberDtos;
 	}
 	
 }
