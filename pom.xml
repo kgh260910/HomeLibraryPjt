@@ -63,7 +63,7 @@
 		<dependency>
 		    <groupId>org.springframework.security</groupId>
 		    <artifactId>spring-security-core</artifactId>
-		    <version>${org.aspectj-version}</version>
+		    <version>${org.springframework-version}</version>
 		</dependency>
 				
 		<!-- AspectJ -->
