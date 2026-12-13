@@ -57,6 +57,14 @@
 		    <artifactId>HikariCP</artifactId>
 		    <version>5.1.0</version>
 		</dependency>
+		
+		<!-- Spring security -->
+		<!-- Source: https://mvnrepository.com/artifact/org.springframework.security/spring-security-core -->
+		<dependency>
+		    <groupId>org.springframework.security</groupId>
+		    <artifactId>spring-security-core</artifactId>
+		    <version>${org.aspectj-version}</version>
+		</dependency>
 				
 		<!-- AspectJ -->
 		<dependency>
