@@ -183,4 +183,23 @@ public class AdminMemberDao {
 		return adminMemberDtos;
 	}
 
+
+	public int updateAdminApproval(int a_m_no) {
+		System.out.println(CLASS_NAME.concat("updateAdminApproval()"));
+		
+		String sql = "update tbl_admin_member set a_m_approval = 1 where a_m_no = ?";
+		
+		int result = -1;
+		
+		try {
+			
+			result = jdbcTemplate.update(sql, a_m_no);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		 		
+		return result;
+	}
+
 }
