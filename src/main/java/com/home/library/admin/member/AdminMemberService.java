@@ -61,7 +61,7 @@ public class AdminMemberService {
 		System.out.println(CLASS_NAME.concat("loginConfirm()"));
 		
 		AdminMemberDto selectedAdminMemberDto = 
-				adminMemberDao.selectAdminByAmId(adminMemberDto.getA_m_id());
+				adminMemberDao.selectAdminByAMId(adminMemberDto.getA_m_id());
 		
 		if (selectedAdminMemberDto != null
 				&&

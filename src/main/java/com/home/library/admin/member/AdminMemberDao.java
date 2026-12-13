@@ -97,7 +97,7 @@ public class AdminMemberDao {
 	}
 
 
-	public AdminMemberDto selectAdminByAmId(String a_m_id) {
+	public AdminMemberDto selectAdminByAMId(String a_m_id) {
 		System.out.println(CLASS_NAME.concat("selectAdminByAmId()"));
 		// 아이디 일치 + 승인 완료(a_m_approval > 0) 조건으로 관리자 조회
 		
