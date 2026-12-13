@@ -38,6 +38,10 @@ public class AdminMemberController {
 		
 		String nextPage = "admin/member/create_account_ok";
 		
+		int result = adminMemberService.creatAccountConfirm(adminMemberDto);
+		if (result <= AdminMemberService.ADMIN_ACCOUNT_ALREADY_EXIST)
+			nextPage = "admin/member/create_account_ng";
+		
 		return nextPage;
 	}
 
