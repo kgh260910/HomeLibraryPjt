@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 @RequestMapping("/admin/member")
@@ -98,19 +99,26 @@ public class AdminMemberController {
 	}
 	
 	/*
-	 * 관리자 목록
+	 * 관리자 목록 - ModelAndView 사용연습
+	 * Model : 서버에서 클라이언트로 전송할 때,
+	 * ModelAndView : 서버에서 클라이언트로 데이터&뷰 담당할 때.
 	 */
 	@GetMapping("/listupAdmin")
-	public String listupAdmin(Model model) {
+	public ModelAndView listupAdmin(Model model) {
 		System.out.println(CLASS_NAME.concat("listupAdmin()"));
 	
 		String nextPage = "/admin/member/listup_admins";
 		
 		List<AdminMemberDto> adminMemberDtos = adminMemberService.listupAdmin();
 		
-		model.addAttribute("adminMemberDtos", adminMemberDtos);
+		ModelAndView modelAndView = new ModelAndView();
+		modelAndView.setViewName(nextPage);
+		modelAndView.addObject("adminMemberDtos", adminMemberDtos);
 		
-		return nextPage;
+		
+//		model.addAttribute("adminMemberDtos", adminMemberDtos);
+		
+		return modelAndView;
 		
 	}
 	
