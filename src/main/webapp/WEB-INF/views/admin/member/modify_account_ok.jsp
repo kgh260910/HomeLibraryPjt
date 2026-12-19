@@ -9,28 +9,21 @@
 
 <jsp:include page="../../include/title.jsp"/>
 
-<link href="<c:url value='/resources/css/admin/create_account_result.css'/>" rel="stylesheet" type="text/css">
+<link href="<c:url value='/resources/css/admin/modify_account_result.css' />" rel="stylesheet" type="text/css">  
 
-<link href="<c:url value='/resources/css/admin/create_account_form.css'/>" rel="stylesheet" type="text/css"/>
-
-<jsp:include page="../include/create_account_form_js.jsp"/>
 </head>
 <body>
 
 	<jsp:include page="../../include/header.jsp"/>
-	
+
 	<jsp:include page="../include/nav.jsp"/>
 
 	<section>
 		<div id="section_wrap">
 			<div class="word">
-				<h3>Create Account Success!!</h3>
+				<h3>MODIFY ACCOUNT SUCCESS!!</h3>
 			</div>
-			
-			<div class="login">
-				<a href="<c:url value='/admin/member/loginForm'/>">login</a>
-			</div>
-			
+
 		</div>
 	</section>
 
