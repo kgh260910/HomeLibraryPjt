@@ -132,4 +132,26 @@ public class AdminMemberController {
 		
 		return nextPage;
 	}
+	
+	/*
+	 * 계정 수정 양식
+	 */
+	@GetMapping("/modifyAccountForm")
+	public String modifyAccountForm(HttpSession session, Model model) {
+		System.out.println(CLASS_NAME.concat("modifyAccountForm()"));
+		
+		String nextPage = "admin/member/modify_account_form";
+		
+		Object object = session.getAttribute("signInedAdminMemberID");
+		
+		// Object를 String으로 형변환해서 넘겨줍니다.
+		AdminMemberDto signInedAdminMemberDto = 
+				adminMemberService.modifyAccountForm(String.valueOf(object));
+		
+		model.addAttribute("signInedAdminMemberDto", signInedAdminMemberDto);
+		
+		return nextPage;
+		
+	}
+	
 }

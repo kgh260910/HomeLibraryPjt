@@ -103,5 +103,11 @@ public class AdminMemberService {
 		}
 		
 	}
+
+	public AdminMemberDto modifyAccountForm(String a_m_id) {
+		System.out.println(CLASS_NAME.concat("modifyAccountForm()"));
+		
+		return adminMemberDao.selectAdminMemberByAMId(a_m_id);
+	}
 	
 }
