@@ -109,5 +109,14 @@ public class AdminMemberService {
 		
 		return adminMemberDao.selectAdminMemberByAMId(a_m_id);
 	}
+
+	public int modifyAccountConfirm(AdminMemberDto adminMemberDto) {
+		System.out.println(CLASS_NAME.concat("modifyAccountConfirm()"));
+		
+		String encodedPassword = passwordEncoder.encode(adminMemberDto.getA_m_pw());
+		adminMemberDto.setA_m_pw(encodedPassword);
+		
+		return adminMemberDao.updateMemberByAMNo(adminMemberDto);
+	}
 	
 }
