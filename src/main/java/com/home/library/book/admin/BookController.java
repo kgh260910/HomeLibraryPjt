@@ -160,6 +160,24 @@ public class BookController {
 		return nextPage;
 	}
 	
+	@GetMapping("/deleteBookConfirm")
+	public String deleteBookConfirm(
+			HttpSession session, 
+		//"b_no"와 b_no가 똑같으면 앞쪽 "b_no"를 생략 가능합니다.
+		//@RequestParam("b_no") int b_no) 
+			@RequestParam int b_no){
+		System.out.println(CLASS_NAME.concat("deleteBookConfirm()"));
+		
+		System.out.println("b_no: " + b_no);
+		
+		String nextPage = "admin/book/delete_book_ok";
+		
+		Object object = session.getAttribute("signInedAdminMemberID");
+		if (object == null) 
+			return "redirect:/admin/member/loginForm";
+		
+		return nextPage;
+	}
 		
 
 }
