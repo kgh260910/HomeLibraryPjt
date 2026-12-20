@@ -2,6 +2,8 @@ package com.home.library.book.admin;
 
 import java.util.List;
 
+import javax.servlet.http.HttpSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -113,10 +115,16 @@ public class BookController {
 	
 	@GetMapping("/modifyBookForm")
 	public String modifyBookForm(
-			@RequestParam("b_no") int b_no, Model model) {
+			@RequestParam("b_no") int b_no, 
+			Model model,
+			HttpSession session) {
 		System.out.println(CLASS_NAME.concat("modifyBookForm()"));
 		
 		String nextPage = "admin/book/modify_book_form";
+		
+		Object object = session.getAttribute("signInedAdminMemberID");
+		if (object == null)
+			return "redirect:/admin/member/loginForm";
 		
 		BookDto bookDto = bookService.modifyBookForm(b_no);
 		
@@ -151,6 +159,7 @@ public class BookController {
 		
 		return nextPage;
 	}
+	
 		
 
 }
