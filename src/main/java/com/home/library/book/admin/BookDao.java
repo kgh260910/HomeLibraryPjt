@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import com.home.library.book.BookDto;
@@ -89,8 +91,23 @@ public class BookDao {
 	}
 
 	public List<BookDto> selectBooksByBName(String b_name) {
-		// TODO Auto-generated method stub
-		return null;
+		System.out.println(CLASS_NAME.concat("selectBooksByBName()"));
+		
+		String sql = "select * from tbl_book "
+				+ "where b_name like = ? "
+				+ "order by b_no DESC";
+		
+		List<BookDto> bookDtos = null;
+		try {
+			// BookDto의 모든 멤버필드를 가져옵니다.
+			RowMapper<BookDto> rowMapper = BeanPropertyRowMapper.newInstance(BookDto.class);
+			bookDtos = jdbcTemplate.query(sql, rowMapper, "%" + b_name + "%");
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		return bookDtos.size() > 0 ? bookDtos : null;
 	}
 
 }
