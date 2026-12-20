@@ -3,6 +3,8 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <link href="<c:url value='/resources/css/admin/include/nav.css'/>" rel="stylesheet" type="text/css"/>   
+ 
+<jsp:include page="./nav_js.jsp"/> 
     
 <nav>
 	<div id="nav_wrap">
@@ -38,7 +40,7 @@
 		}
 	%>	
 		<div class="search">
-			<form action="" method="get" name="search_book_form">
+			<form action="<c:url value='/book/admin/searchBookConfirm'/>" method="get" name="search_book_form">
 				<input type="text" name="b_name" placeholder="Enter the name of the book you are Looking for">
 				<input type="button" value="search" onclick="searchBookForm();">
 			</form>

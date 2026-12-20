@@ -88,4 +88,9 @@ public class BookDao {
 		
 	}
 
+	public List<BookDto> selectBooksByBName(String b_name) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }
