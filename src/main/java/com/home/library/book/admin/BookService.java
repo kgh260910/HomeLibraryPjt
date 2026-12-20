@@ -71,4 +71,10 @@ public class BookService {
 		return bookDao.selectBookByBNo(b_no);
 	}
 
+	public int modifyBookConfirm(BookDto bookDto) {
+		System.out.println(CLASS_NAME.concat("modifyBookConfirm()"));
+		
+		return bookDao.updateBook(bookDto);
+	}
+
 }
