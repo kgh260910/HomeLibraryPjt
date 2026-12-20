@@ -7,7 +7,7 @@ public class BookDto {
 	private String b_name;
 	private String b_author;
 	private String b_publisher;
-	private String b_publisher_year;
+	private String b_publish_year;
 	private String b_isbn;
 	private String b_call_number;
 	private String b_rental_able;
@@ -18,14 +18,14 @@ public class BookDto {
 	}
 
 	public BookDto(int b_no, String b_thumbnail, String b_name, String b_author, String b_publisher,
-			String b_publisher_year, String b_isbn, String b_call_number, String b_rental_able, String b_reg_date,
+			String b_publish_year, String b_isbn, String b_call_number, String b_rental_able, String b_reg_date,
 			String b_mod_date) {
 		this.b_no = b_no;
 		this.b_thumbnail = b_thumbnail;
 		this.b_name = b_name;
 		this.b_author = b_author;
 		this.b_publisher = b_publisher;
-		this.b_publisher_year = b_publisher_year;
+		this.b_publish_year = b_publish_year;
 		this.b_isbn = b_isbn;
 		this.b_call_number = b_call_number;
 		this.b_rental_able = b_rental_able;
@@ -33,13 +33,13 @@ public class BookDto {
 		this.b_mod_date = b_mod_date;
 	}
 
-	public BookDto(String b_thumbnail, String b_name, String b_author, String b_publisher, String b_publisher_year,
+	public BookDto(String b_thumbnail, String b_name, String b_author, String b_publisher, String b_publish_year,
 			String b_isbn, String b_call_number, String b_rental_able) {
 		this.b_thumbnail = b_thumbnail;
 		this.b_name = b_name;
 		this.b_author = b_author;
 		this.b_publisher = b_publisher;
-		this.b_publisher_year = b_publisher_year;
+		this.b_publish_year = b_publish_year;
 		this.b_isbn = b_isbn;
 		this.b_call_number = b_call_number;
 		this.b_rental_able = b_rental_able;
@@ -85,12 +85,12 @@ public class BookDto {
 		this.b_publisher = b_publisher;
 	}
 
-	public String getB_publisher_year() {
-		return b_publisher_year;
+	public String getB_publish_year() {
+		return b_publish_year;
 	}
 
-	public void setB_publisher_year(String b_publisher_year) {
-		this.b_publisher_year = b_publisher_year;
+	public void setB_publish_year(String b_publish_year) {
+		this.b_publish_year = b_publish_year;
 	}
 
 	public String getB_isbn() {
