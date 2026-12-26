@@ -181,8 +181,22 @@ public class BookDao {
 	}
 
 	public int deleteBookByBNo(int b_no) {
-		// TODO Auto-generated method stub
-		return 0;
+		System.out.println(CLASS_NAME.concat("deleteBookByBNo()"));
+		
+		String sql = "delete from tbl_book "
+					+ "where b_no = ?";
+		
+		int result = -1;
+		
+		try {
+			
+			result = jdbcTemplate.update(sql, b_no);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		return result;
 	}
 
 }
