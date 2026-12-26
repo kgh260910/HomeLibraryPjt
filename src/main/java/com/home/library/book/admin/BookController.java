@@ -184,6 +184,20 @@ public class BookController {
 		return nextPage;
 	}
 	
+	@GetMapping("/getAllBooks")
+	public String getAllBooks(Model model) {
+		System.out.println(CLASS_NAME.concat("getAllBooks()"));
+		
+		String nextPage = "admin/book/full_list_of_books";
+		
+		List<BookDto> bookDtos = bookService.getAllBooks();
+		
+		model.addAttribute("bookDtos", bookDtos);
+		
+		return nextPage;
+
+	}
+	
 	
 		
 

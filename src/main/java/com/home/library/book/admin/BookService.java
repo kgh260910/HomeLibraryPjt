@@ -83,4 +83,10 @@ public class BookService {
 		return bookDao.deleteBookByBNo(b_no);
 	}
 
+	public List<BookDto> getAllBooks() {
+		System.out.println(CLASS_NAME.concat("getAllBooks()"));
+		
+		return bookDao.selectAllBooks();
+	}
+
 }
