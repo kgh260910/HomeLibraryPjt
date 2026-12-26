@@ -176,8 +176,15 @@ public class BookController {
 		if (object == null) 
 			return "redirect:/admin/member/loginForm";
 		
+		int result = bookService.deleteBookConfirm(b_no);
+		if (result <= 0) {
+			nextPage = "admin/book/delete_book_ng";
+		}
+		
 		return nextPage;
 	}
+	
+	
 		
 
 }

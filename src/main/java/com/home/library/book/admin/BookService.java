@@ -77,4 +77,9 @@ public class BookService {
 		return bookDao.updateBook(bookDto);
 	}
 
+	public int deleteBookConfirm(int b_no) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
 }
