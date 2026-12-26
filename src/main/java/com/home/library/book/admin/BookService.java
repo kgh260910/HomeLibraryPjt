@@ -78,8 +78,9 @@ public class BookService {
 	}
 
 	public int deleteBookConfirm(int b_no) {
-		// TODO Auto-generated method stub
-		return 0;
+		System.out.println(CLASS_NAME.concat("deleteBookConfirm()"));
+		
+		return bookDao.deleteBookByBNo(b_no);
 	}
 
 }

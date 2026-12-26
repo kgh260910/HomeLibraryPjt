@@ -180,4 +180,9 @@ public class BookDao {
 		return result;
 	}
 
+	public int deleteBookByBNo(int b_no) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
 }
