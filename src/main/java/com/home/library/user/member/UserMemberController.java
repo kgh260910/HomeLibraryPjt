@@ -17,4 +17,14 @@ public class UserMemberController {
 		
 	}
 	
+	@GetMapping("/createAccountForm")
+	public String createAccountForm() {
+		System.out.println(CLASS_NAME.concat("createAccountForm()"));
+		
+		String nextPage = "user/member/create_account_form";
+		
+		return nextPage;
+		
+	}
+	
 }
