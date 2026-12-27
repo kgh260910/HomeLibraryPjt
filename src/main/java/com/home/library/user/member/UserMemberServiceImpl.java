@@ -23,5 +23,32 @@ public class UserMemberServiceImpl implements UserMemberService{
 		this.passwordEncoder = passwordEncoder;
 		this.javaMailSenderImpl = javaMailSenderImpl;
 	}
+	
+	@Override
+	public int createAccountConfirm(UserMemberDto userMemberDto) {
+		System.out.println(CLASS_NAME.concat("createAccountConfirm()"));
+		
+		// 1. ID 중복 체크
+		boolean isMember = userMemberDao.isUserMember(userMemberDto.getU_m_id());
+		
+		// 2. 회원 가입 + 암호화
+		if (!isMember) {
+			String encodedPassword = passwordEncoder.encode(userMemberDto.getU_m_pw());
+			userMemberDto.setU_m_pw(encodedPassword);
+			int result = userMemberDao.insertNewMember(userMemberDto);
+			
+			if (result > 0) {
+				return USER_ACCOUNT_CREATE_SUCCESS;
+			
+			} else {
+				return USER_ACCOUNT_CREATE_FAIL;
+			}
+			
+		} else {
+			return USER_ACCOUNT_ALREADY_EXIST;
+		
+		}
+
+	}
 
 }
