@@ -36,6 +36,21 @@
 					action="<c:url value='/user/member/createAccountConfirm' />" 
 					name="create_account_form" 
 					method="post">
+					
+					<input type="text" name="u_m_id" placeholder="Input new member ID"><br>
+					<input type="password" name="u_m_pw" placeholder="Input new member PW"><br>
+					<input type="password" name="u_m_pw_again" placeholder="Input new member PW AGAIN"><br>
+					<input type="text" name="u_m_name" placeholder="Input new member NAME"><br>
+					<select name="u_m_gender">
+						<option value="">-- SELECT USER GENDER  --</option>
+						<option value="M">Man</option>
+						<option value="W">Woman</option>
+					</select><br>
+					<input type="text" name="u_m_mail" placeholder="Input new member MAIL"><br>
+					<input type="text" name="u_m_phone" placeholder="Input new member PHONE"><br>
+					<input type="button" value="create account" onclick="createAccountForm();">
+					<input type="reset" value="reset">
+					
 				</form>
 				
 			</div>
