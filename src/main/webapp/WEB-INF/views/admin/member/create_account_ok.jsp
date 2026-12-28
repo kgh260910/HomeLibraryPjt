@@ -24,7 +24,7 @@
 	<section>
 		<div id="section_wrap">
 			<div class="word">
-				<h3>Create Account Success!!</h3>
+				<h3>CREATE ACCOUNT SUCCESS!!</h3>
 			</div>
 			
 			<div class="login">
