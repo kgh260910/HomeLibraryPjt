@@ -24,7 +24,7 @@
 		
 			<div class="word">
 			
-				<h3>CREATE ACCOUNT FAIL</h3>
+				<h3>CREATE ACCOUNT SUCCESS</h3>
 			
 			</div>
 			

@@ -42,7 +42,7 @@
 					<input type="password" name="u_m_pw_again" placeholder="Input new member PW AGAIN"><br>
 					<input type="text" name="u_m_name" placeholder="Input new member NAME"><br>
 					<select name="u_m_gender">
-						<option value="">-- SELECT USER GENDER  --</option>
+						<option value="">-- SELECT USER GENDER --</option>
 						<option value="M">Man</option>
 						<option value="W">Woman</option>
 					</select><br>
